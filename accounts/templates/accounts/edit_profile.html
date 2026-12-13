@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | Coding Club</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #080d19;
+            color: white;
+            min-height: 100vh;
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: #111c30;
+            border: 1px solid #26364e;
+            padding: 35px;
+            border-radius: 18px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #cbd5e1;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            background: #19273e;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #38bdf8;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .current-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #38bdf8;
+            margin: 15px 0;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button, .back {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        button {
+            background: #0891b2;
+            color: white;
+        }
+
+        button:hover {
+            background: #0e7490;
+        }
+
+        .back {
+            background: #334155;
+            color: white;
+        }
+
+        .message {
+            padding: 12px;
+            background: #7f1d1d;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit My Profile ✨</h1>
+    <p class="subtitle">Keep your student information updated.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Full Name</label>
+        <input type="text" name="name"
+               value="{{ request.user.first_name }}" required>
+
+        <label>Email Address</label>
+        <input type="email"
+               value="{{ request.user.email }}" disabled>
+
+        <label>Student ID</label>
+        <input type="text"
+               value="{{ profile.student_id }}" disabled>
+
+        <label>Mobile Number</label>
+        <input type="tel" name="mobile"
+               value="{{ profile.mobile }}" maxlength="15" required>
+
+        <label>Department</label>
+        <input type="text"
+               value="{{ profile.get_department_display }}" disabled>
+
+        <label>Academic Year</label>
+        <input type="text"
+               value="{{ profile.get_year_display }}" disabled>
+
+        <label>About Me / Bio</label>
+        <textarea name="bio"
+                  placeholder="Tell us something about yourself...">{{ profile.bio }}</textarea>
+
+        <label>Current Profile Picture</label>
+
+        {% if profile.profile_image %}
+            <img class="current-image"
+                 src="{{ profile.profile_image.url }}"
+                 alt="Profile Picture">
+        {% else %}
+            <p>No profile picture uploaded.</p>
+        {% endif %}
+
+        <label>Upload New Profile Picture</label>
+        <input type="file" name="profile_image" accept="image/*">
+
+        <div class="buttons">
+            <button type="submit">Save Changes ✓</button>
+            <a href="{% url 'student_dashboard' %}" class="back">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

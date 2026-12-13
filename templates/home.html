@@ -1,0 +1,416 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090812">
+    <meta name="description" content="Learn, code, collaborate and innovate with the Coding Club at Kuppam Degree College.">
+    <title>Coding Club | Kuppam Degree College</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<nav class="navbar">
+    <a href="#home" class="logo">
+        <span class="logo-icon">&lt;/&gt;</span>
+        <span>Coding<span class="purple">Club</span></span>
+    </a>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#knowledge">Knowledge</a>
+        <a href="#events">Activities</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="auth-buttons">
+
+    <a href="{% url 'student_login' %}" class="nav-button">
+        Student Login <span>↗</span>
+    </a>
+
+    <a href="{% url 'admin_login' %}" class="nav-button admin-login">
+        Admin Login <span>↗</span>
+    </a>
+
+</div>
+</nav>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <div class="tag">
+                <span class="dot"></span>
+                KUppam Degree College
+                <span class="tag-divider">/</span>
+                Coding Club
+            </div>
+
+            <h1>
+                Don't Just Learn.<br>
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p class="hero-description">
+                Your journey into technology starts here.
+                Discover programming, explore artificial intelligence,
+                solve real-world problems and transform your ideas
+                into innovative projects.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#knowledge" class="primary-btn">
+                    Start Exploring <span>↗</span>
+                </a>
+                <a href="#about" class="secondary-btn">
+                    Discover Our Club
+                </a>
+            </div>
+
+            <div class="hero-trust">
+                <div class="trust-icon">✦</div>
+                <p>Learn something new. Create something meaningful.</p>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h2>01</h2>
+                    <p>Learn Skills</p>
+                </div>
+                <div>
+                    <h2>02</h2>
+                    <p>Build Projects</p>
+                </div>
+                <div>
+                    <h2>03</h2>
+                    <p>Grow Together</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CODE EDITOR VISUAL -->
+        <div class="hero-visual">
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="glow"></div>
+
+            <div class="code-card">
+
+                <div class="code-header">
+                    <div class="window-dots">
+                        <i></i><i></i><i></i>
+                    </div>
+                    <span>your_future.py</span>
+                    <span class="editor-status">● LIVE</span>
+                </div>
+
+                <div class="code-content">
+                    <p><span class="comment"># Welcome to Coding Club</span></p>
+                    <br>
+                    <p><span class="pink">class</span> <span class="blue">FutureDeveloper</span>:</p>
+                    <p class="indent"><span class="pink">def</span> <span class="yellow">learn</span>(self):</p>
+                    <p class="indent2">skills = [</p>
+                    <p class="indent2"><span class="green">"Python"</span>,</p>
+                    <p class="indent2"><span class="green">"Java"</span>,</p>
+                    <p class="indent2"><span class="green">"AI & Web"</span></p>
+                    <p class="indent2">]</p>
+                    <p class="indent2"><span class="pink">return</span> skills</p>
+                    <br>
+                    <p><span class="comment"># Your potential is unlimited!</span></p>
+                    <p class="cursor-line">▋</p>
+                </div>
+
+                <div class="code-footer">
+                    <span>✓ Ready to build</span>
+                    <span>Python 3.14</span>
+                </div>
+
+            </div>
+
+            <div class="floating-label label-one">
+                <span>✦</span> Think Creatively
+            </div>
+
+            <div class="floating-label label-two">
+                <span>⌘</span> Build Projects
+            </div>
+
+            <div class="floating-label label-three">
+                <span>⚡</span> Future Ready
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <div class="section-tag">✦ ABOUT OUR COMMUNITY</div>
+
+        <h2>
+            More Than a Club.<br>
+            <span>A Place to Innovate.</span>
+        </h2>
+
+        <p>
+            The Coding Club of Kuppam Degree College is a student-focused
+            technology community where curiosity becomes knowledge and
+            knowledge becomes innovation. We encourage students to explore,
+            experiment, collaborate and develop the skills needed for
+            tomorrow's technology world.
+        </p>
+
+        <div class="about-highlights">
+
+            <div class="highlight">
+                <span>01</span>
+                <div>
+                    <h3>Learn</h3>
+                    <p>Understand concepts through practical exploration.</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <span>02</span>
+                <div>
+                    <h3>Experiment</h3>
+                    <p>Turn your ideas into working solutions.</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <span>03</span>
+                <div>
+                    <h3>Collaborate</h3>
+                    <p>Share knowledge and grow with fellow students.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- KNOWLEDGE SECTION -->
+    <section class="knowledge-section" id="knowledge">
+
+        <div class="section-heading">
+            <div class="section-tag">✦ EXPLORE TECHNOLOGY</div>
+            <h2>
+                Knowledge That<br>
+                <span>Builds Your Future.</span>
+            </h2>
+            <p>
+                Explore the technologies shaping the world.
+                Start with the fundamentals and develop skills
+                that matter in the real world.
+            </p>
+        </div>
+
+        <div class="knowledge-grid">
+
+            <div class="knowledge-card">
+                <div class="knowledge-top">
+                    <div class="knowledge-icon python-icon">Py</div>
+                    <span class="card-number">01</span>
+                </div>
+                <h3>Python Programming</h3>
+                <p>Learn variables, loops, functions, OOP and automation. Start building real applications.</p>
+                <div class="knowledge-tags">
+                    <span>Basics</span><span>OOP</span><span>Projects</span>
+                </div>
+                <a href="#contact">Explore Technology <span>↗</span></a>
+            </div>
+
+            <div class="knowledge-card">
+                <div class="knowledge-top">
+                    <div class="knowledge-icon java-icon">Ja</div>
+                    <span class="card-number">02</span>
+                </div>
+                <h3>Java Development</h3>
+                <p>Understand object-oriented programming, collections, exception handling and application development.</p>
+                <div class="knowledge-tags">
+                    <span>OOP</span><span>JDBC</span><span>Java</span>
+                </div>
+                <a href="#contact">Explore Technology <span>↗</span></a>
+            </div>
+
+            <div class="knowledge-card">
+                <div class="knowledge-top">
+                    <div class="knowledge-icon web-icon">&lt;/&gt;</div>
+                    <span class="card-number">03</span>
+                </div>
+                <h3>Web Development</h3>
+                <p>Create modern websites using HTML, CSS, JavaScript and backend technologies.</p>
+                <div class="knowledge-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <a href="#contact">Explore Technology <span>↗</span></a>
+            </div>
+
+            <div class="knowledge-card">
+                <div class="knowledge-top">
+                    <div class="knowledge-icon ai-icon">AI</div>
+                    <span class="card-number">04</span>
+                </div>
+                <h3>Artificial Intelligence</h3>
+                <p>Discover machine learning, intelligent systems, generative AI and real-world applications.</p>
+                <div class="knowledge-tags">
+                    <span>AI</span><span>ML</span><span>Innovation</span>
+                </div>
+                <a href="#contact">Explore Technology <span>↗</span></a>
+            </div>
+
+            <div class="knowledge-card">
+                <div class="knowledge-top">
+                    <div class="knowledge-icon database-icon">DB</div>
+                    <span class="card-number">05</span>
+                </div>
+                <h3>Database & SQL</h3>
+                <p>Learn database design, SQL queries, joins and how applications manage information.</p>
+                <div class="knowledge-tags">
+                    <span>SQL</span><span>MySQL</span><span>Database</span>
+                </div>
+                <a href="#contact">Explore Technology <span>↗</span></a>
+            </div>
+
+            <div class="knowledge-card">
+                <div class="knowledge-top">
+                    <div class="knowledge-icon logic-icon">DS</div>
+                    <span class="card-number">06</span>
+                </div>
+                <h3>Problem Solving</h3>
+                <p>Improve logical thinking through algorithms, data structures and coding challenges.</p>
+                <div class="knowledge-tags">
+                    <span>Logic</span><span>DSA</span><span>Algorithms</span>
+                </div>
+                <a href="#contact">Explore Technology <span>↗</span></a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACTIVITIES -->
+    <section class="events-section" id="events">
+
+        <div class="section-heading">
+            <div class="section-tag">✦ LEARN BEYOND CLASSROOMS</div>
+            <h2>
+                Experience. Participate.<br>
+                <span>Make an Impact.</span>
+            </h2>
+            <p>
+                Develop confidence, demonstrate your abilities
+                and discover opportunities through technology activities.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">⌘</div>
+                <h3>Coding Challenges</h3>
+                <p>Challenge your logical thinking and improve programming skills through practice.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>Technical Workshops</h3>
+                <p>Discover new tools, technologies and practical development techniques.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Competitions</h3>
+                <p>Participate in coding contests, quizzes and innovative technology challenges.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Project Development</h3>
+                <p>Transform your creative ideas into practical software projects.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Team Collaboration</h3>
+                <p>Work with other students, exchange ideas and learn together.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Career Preparation</h3>
+                <p>Build technical confidence and prepare for future career opportunities.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- JOIN SECTION -->
+    <section class="join-section">
+
+        <div class="join-content">
+            <div class="section-tag">✦ YOUR JOURNEY STARTS HERE</div>
+
+            <h2>
+                Your Ideas Deserve<br>
+                <span>To Become Reality.</span>
+            </h2>
+
+            <p>
+                Don't wait for the future. Start creating it.
+                Join a community where students learn, innovate
+                and build something extraordinary.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#" class="primary-btn">Join the Club ↗</a>
+                <a href="#knowledge" class="secondary-btn">Explore Skills</a>
+            </div>
+        </div>
+
+        <div class="join-decoration">
+            <span>{</span>
+            <span>01</span>
+            <span>}</span>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <div class="footer-brand">
+        <a href="#home" class="logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            <span>Coding<span class="purple">Club</span></span>
+        </a>
+        <p>Kuppam Degree College</p>
+    </div>
+
+    <div class="footer-message">
+        <p>Learn. Build. Collaborate. Innovate.</p>
+        <p class="copyright">© 2026 Coding Club. All rights reserved.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>

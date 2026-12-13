@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management | Coding Club</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+        body { background: #080d19; color: white; padding: 30px; }
+
+        .container { max-width: 1250px; margin: auto; }
+
+        .header {
+            display: flex; justify-content: space-between;
+            align-items: center; gap: 15px; flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        h1 { color: #38bdf8; margin-bottom: 8px; }
+        .subtitle { color: #94a3b8; }
+
+        .back {
+            background: #164e63; color: white;
+            padding: 12px 18px; border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .panel {
+            background: #111c30; border: 1px solid #26364e;
+            padding: 24px; border-radius: 15px; margin-bottom: 25px;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto auto;
+            gap: 12px;
+        }
+
+        input, select {
+            width: 100%; padding: 13px;
+            background: #19273e; color: white;
+            border: 1px solid #334155; border-radius: 8px;
+        }
+
+        button, .clear {
+            border: 0; padding: 13px 18px;
+            border-radius: 8px; cursor: pointer;
+            text-decoration: none; text-align: center;
+            font-weight: 600;
+        }
+
+        button { background: #0891b2; color: white; }
+        .clear { background: #334155; color: white; }
+
+        .table-wrap { overflow-x: auto; }
+
+        table { width: 100%; border-collapse: collapse; min-width: 750px; }
+
+        th, td {
+            padding: 15px; text-align: left;
+            border-bottom: 1px solid #29384e;
+        }
+
+        th { color: #38bdf8; font-size: 13px; }
+        td { color: #cbd5e1; font-size: 14px; }
+
+        .view {
+            color: #38bdf8; text-decoration: none;
+            font-weight: 600;
+        }
+
+        .count { color: #94a3b8; margin-bottom: 18px; }
+
+        .message {
+            background: #164e63; padding: 13px;
+            border-radius: 8px; margin-bottom: 15px;
+        }
+
+        .empty { text-align: center; padding: 35px; color: #94a3b8; }
+
+        @media(max-width: 850px) {
+            body { padding: 15px; }
+            .filters { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media(max-width: 480px) {
+            .filters { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Student Management 👨‍🎓</h1>
+            <p class="subtitle">Manage all Coding Club student registrations.</p>
+        </div>
+
+        <a href="{% url 'admin_dashboard' %}" class="back">
+            ← Dashboard
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="panel">
+
+        <form method="GET" class="filters">
+
+            <input type="text" name="search"
+                   placeholder="Search name, ID, email or mobile..."
+                   value="{{ search }}">
+
+            <select name="department">
+                <option value="">All Departments</option>
+                {% for code, label in departments %}
+                    <option value="{{ code }}"
+                        {% if selected_department == code %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="year">
+                <option value="">All Years</option>
+                {% for code, label in years %}
+                    <option value="{{ code }}"
+                        {% if selected_year == code %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Search</button>
+
+            <a href="{% url 'student_list' %}" class="clear">Clear</a>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <h2 style="margin-bottom:15px;">Registered Students</h2>
+
+        <p class="count">
+            Showing {{ students|length }} student(s)
+        </p>
+
+        {% if students %}
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.student_id }}</td>
+                        <td>{{ student.user.first_name|default:student.user.username }}</td>
+                        <td>{{ student.user.email }}</td>
+                        <td>{{ student.mobile }}</td>
+                        <td>{{ student.get_department_display }}</td>
+                        <td>{{ student.get_year_display }}</td>
+                        <td>
+                            <a href="{% url 'student_detail' student.pk %}"
+                               class="view">View Details ↗</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+        {% else %}
+            <div class="empty">No matching students found.</div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

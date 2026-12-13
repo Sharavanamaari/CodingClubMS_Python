@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Certificates | Coding Club</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #080d19;
+            color: #f8fafc;
+            padding: 35px 5%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+        }
+
+        .back {
+            background: #334155;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+        }
+
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .certificate-card {
+            background: #111c30;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.3s ease;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            border-color: #c49a35;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .certificate-icon {
+            font-size: 40px;
+            margin-bottom: 18px;
+        }
+
+        .certificate-card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+            color: #facc15;
+        }
+
+        .info {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(99,102,241,0.35);
+        }
+
+        .empty {
+            background: #111c30;
+            border: 1px solid #26364e;
+            padding: 40px 20px;
+            border-radius: 14px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .empty h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 20px 4%;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div>
+        <h1>🎓 My Certificates</h1>
+        <p class="subtitle">Your Coding Club achievements and participation certificates.</p>
+    </div>
+
+    <a href="{% url 'student_dashboard' %}" class="back">
+        ← Dashboard
+    </a>
+</div>
+
+<div class="certificate-grid">
+
+    {% for certificate in certificates %}
+
+    <div class="certificate-card">
+
+        <div class="certificate-icon">🏆</div>
+
+        <h2>{{ certificate.registration.event.title }}</h2>
+
+        <div class="info">
+            <p><strong>Certificate ID:</strong> {{ certificate.certificate_id }}</p>
+
+            <p>
+                <strong>Event Date:</strong>
+                {{ certificate.registration.event.event_date|date:"d M Y" }}
+            </p>
+
+            <p>
+                <strong>Issued On:</strong>
+                {{ certificate.issued_at|date:"d M Y" }}
+            </p>
+
+            <p><strong>College:</strong> Kuppam Degree College</p>
+        </div>
+
+        <a
+            href="{% url 'download_certificate' certificate.certificate_id %}"
+            class="download-btn">
+            ⬇ Download PDF
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h2>No Certificates Yet</h2>
+        <p>Your participation certificates will appear here after the Admin issues them.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

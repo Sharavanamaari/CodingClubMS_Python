@@ -1,0 +1,123 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | Coding Club</title>
+    <link rel="stylesheet" href="{% static 'accounts/auth.css' %}">
+</head>
+<body>
+
+<div class="auth-wrapper">
+    <div class="auth-card register-card">
+
+        <div class="brand">
+            <div class="brand-icon">💻</div>
+            <h1>CODING<span>CLUB</span></h1>
+            <p>Kuppam Degree College</p>
+        </div>
+
+        <div class="form-heading">
+            <h2>Create Your Account</h2>
+            <p>Join our coding community and start learning.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Full Name *</label>
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Username *</label>
+                    <input type="text" name="username" placeholder="Create username" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Student ID *</label>
+                    <input type="text" name="student_id" placeholder="Enter student ID" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" name="mobile" placeholder="Mobile number" maxlength="15" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department *</label>
+                    <select name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="BCA">BCA</option>
+                        <option value="BSC">B.Sc</option>
+                        <option value="BCOM">B.Com</option>
+                        <option value="BA">B.A</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Academic Year *</label>
+                    <select name="year" required>
+                        <option value="">Select Academic Year</option>
+                        <option value="1">First Year</option>
+                        <option value="2">Second Year</option>
+                        <option value="3">Third Year</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Profile Picture (Optional)</label>
+                    <input type="file" name="profile_image" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" name="password" placeholder="Minimum 8 characters" minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password *</label>
+                    <input type="password" name="confirm_password" placeholder="Confirm password" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Create Account <span>→</span>
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="{% url 'student_login' %}">Sign In</a>
+        </div>
+
+        <div class="back-home">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

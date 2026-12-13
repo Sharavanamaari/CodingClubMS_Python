@@ -1,0 +1,544 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | Coding Club</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080b16;
+            color: #f4f1ff;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .heading h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #9293aa;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px #8b5cf680;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            padding: 25px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #17172b, #101323);
+            border: 1px solid #ffffff12;
+            transition: .35s ease;
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--glow);
+            filter: blur(65px);
+            opacity: .25;
+            right: -35px;
+            top: -45px;
+            pointer-events: none;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 35px #0008, 0 0 20px var(--glow);
+        }
+
+        .stat-icon {
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card h3 {
+            font-size: 13px;
+            font-weight: 500;
+            color: #a4a3ba;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 34px;
+            color: var(--accent);
+        }
+
+        .purple {
+            --accent: #b794ff;
+            --glow: #8b5cf6;
+        }
+
+        .blue {
+            --accent: #60a5fa;
+            --glow: #3b82f6;
+        }
+
+        .green {
+            --accent: #34d399;
+            --glow: #10b981;
+        }
+
+        .orange {
+            --accent: #fb923c;
+            --glow: #f97316;
+        }
+
+        .pink {
+            --accent: #f472b6;
+            --glow: #ec4899;
+        }
+
+        .cyan {
+            --accent: #22d3ee;
+            --glow: #06b6d4;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: linear-gradient(145deg, #151629, #101323);
+            border: 1px solid #ffffff12;
+            border-radius: 20px;
+            padding: 25px;
+            min-width: 0;
+            transition: .3s;
+        }
+
+        .panel:hover {
+            border-color: #8b5cf655;
+            box-shadow: 0 10px 30px #0005;
+        }
+
+        .panel h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .panel p {
+            color: #9293aa;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 280px;
+        }
+
+        .table-panel {
+            margin-bottom: 25px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px 14px;
+            border-bottom: 1px solid #ffffff10;
+            font-size: 13px;
+        }
+
+        th {
+            color: #b794ff;
+            font-weight: 600;
+        }
+
+        td {
+            color: #d0cde0;
+        }
+
+        tbody tr {
+            transition: .25s;
+        }
+
+        tbody tr:hover {
+            background: #8b5cf614;
+        }
+
+        .count {
+            color: #c4a7ff;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            color: #77778e;
+            padding: 25px 0 5px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .container {
+                padding: 20px 14px;
+            }
+
+            .heading h1 {
+                font-size: 24px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card h2 {
+                font-size: 29px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+        }
+        .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    }
+
+    .download-btn {
+    text-decoration: none;
+    color: #e9ddff;
+    background: linear-gradient(135deg, #35205e, #25163f);
+    border: 1px solid #8b5cf6;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s ease;
+    }
+
+    .download-btn:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    box-shadow: 0 8px 25px #8b5cf680;
+    color: white;
+    }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-actions">
+
+    <a href="{% url 'download_event_report' %}" class="download-btn">
+        📅 Download Event Report
+    </a>
+
+    <a href="{% url 'download_student_report' %}" class="download-btn">
+        👨‍🎓 Download Student Report
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">
+        ← Admin Dashboard
+    </a>
+
+</div>
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card purple">
+            <div class="stat-icon">👨‍🎓</div>
+            <h3>Total Registered Students</h3>
+            <h2>{{ total_students }}</h2>
+        </div>
+
+        <div class="stat-card blue">
+            <div class="stat-icon">🎯</div>
+            <h3>Total Events</h3>
+            <h2>{{ total_events }}</h2>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-icon">📝</div>
+            <h3>Total Registrations</h3>
+            <h2>{{ total_registrations }}</h2>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="stat-icon">🏆</div>
+            <h3>Completed Events</h3>
+            <h2>{{ completed_events }}</h2>
+        </div>
+
+        <div class="stat-card pink">
+            <div class="stat-icon">🚀</div>
+            <h3>Upcoming Events</h3>
+            <h2>{{ upcoming_events }}</h2>
+        </div>
+
+        <div class="stat-card cyan">
+            <div class="stat-icon">📜</div>
+            <h3>Certificates Issued</h3>
+            <h2>{{ total_certificates }}</h2>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+
+    <div class="charts-grid">
+
+        <div class="panel">
+            <h2>Event Participation</h2>
+            <p>Number of registrations for each event.</p>
+            <div class="chart-container">
+                <canvas id="eventChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Event Status Overview</h2>
+            <p>Completed and upcoming events.</p>
+            <div class="chart-container">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- EVENT REPORT -->
+
+    <div class="panel table-panel">
+        <h2>📅 Event-wise Participation Report</h2>
+        <p>Registration details for every event.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Event Date</th>
+                        <th>Status</th>
+                        <th>Registrations</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for event in event_reports %}
+                    <tr>
+                        <td>{{ event.title }}</td>
+                        <td>{{ event.event_date|date:"d M Y" }}</td>
+                        <td>{{ event.get_status_display }}</td>
+                        <td class="count">{{ event.registration_count }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No events available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- STUDENT REPORT -->
+
+    <div class="panel table-panel">
+        <h2>👨‍🎓 Student Participation Report</h2>
+        <p>Student-wise event participation details.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Student ID</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Participations</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in student_reports %}
+                    <tr>
+                        <td>{{ student.user.get_full_name|default:student.user.username }}</td>
+                        <td>{{ student.student_id }}</td>
+                        <td>{{ student.department }}</td>
+                        <td>{{ student.year }}</td>
+                        <td class="count">{{ student.participation_count }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No students available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        Coding Club Management System · Reports & Analytics
+    </div>
+
+</div>
+
+{{ event_chart_data|json_script:"event-data" }}
+{{ completed_events|json_script:"completed-data" }}
+{{ upcoming_events|json_script:"upcoming-data" }}
+
+<script>
+    const eventData = JSON.parse(
+        document.getElementById('event-data').textContent
+    );
+
+    const completed = JSON.parse(
+        document.getElementById('completed-data').textContent
+    );
+
+    const upcoming = JSON.parse(
+        document.getElementById('upcoming-data').textContent
+    );
+
+    const eventLabels = eventData.map(event => event.title);
+    const eventCounts = eventData.map(event => event.registration_count);
+
+    Chart.defaults.color = '#aaa8c0';
+    Chart.defaults.font.family = 'DM Sans';
+
+    new Chart(document.getElementById('eventChart'), {
+        type: 'bar',
+        data: {
+            labels: eventLabels,
+            datasets: [{
+                label: 'Registrations',
+                data: eventCounts,
+                backgroundColor: '#8b5cf6',
+                borderRadius: 8,
+                hoverBackgroundColor: '#c4a7ff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 },
+                    grid: { color: '#ffffff10' }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Completed', 'Upcoming'],
+            datasets: [{
+                data: [completed, upcoming],
+                backgroundColor: ['#34d399', '#8b5cf6'],
+                borderColor: '#151629',
+                borderWidth: 4,
+                hoverOffset: 12
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { padding: 20 }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

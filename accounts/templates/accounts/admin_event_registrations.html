@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registrations | Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #080d19;
+            color: #f8fafc;
+            padding: 35px 5%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+        }
+
+        .back {
+            background: #334155;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+        }
+
+        .stats {
+            background: #111c30;
+            border: 1px solid #26364e;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 25px;
+            max-width: 260px;
+        }
+
+        .stats small {
+            color: #94a3b8;
+        }
+
+        .stats h2 {
+            color: #38bdf8;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .filter {
+            background: #111c30;
+            border: 1px solid #26364e;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        select {
+            background: #19273e;
+            color: white;
+            border: 1px solid #334155;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 350px;
+            margin-top: 12px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: #111c30;
+            border: 1px solid #26364e;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 17px;
+            text-align: left;
+            border-bottom: 1px solid #26364e;
+        }
+
+        th {
+            background: #19273e;
+            color: #38bdf8;
+        }
+
+        td {
+            color: #cbd5e1;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #94a3b8;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 20px 4%;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div>
+        <h1>📋 Event Registrations</h1>
+        <p class="subtitle">View students registered for Coding Club events.</p>
+    </div>
+
+    <a href="{% url 'admin_events' %}" class="back">
+        ← Events Dashboard
+    </a>
+</div>
+
+<div class="stats">
+    <small>Registrations Found</small>
+    <h2>{{ total_registrations }}</h2>
+</div>
+
+<div class="filter">
+    <h3>Filter by Event</h3>
+
+    <form method="GET">
+        <select name="event" onchange="this.form.submit()">
+            <option value="">All Events</option>
+
+            {% for event in events %}
+                <option value="{{ event.id }}"
+                    {% if selected_event == event.id|stringformat:"s" %}
+                        selected
+                    {% endif %}>
+                    {{ event.title }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Student ID</th>
+                <th>Department</th>
+                <th>Event</th>
+                <th>Registered Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for registration in registrations %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+
+                <td>
+                    {{ registration.student.user.get_full_name|default:registration.student.user.username }}
+                </td>
+
+                <td>{{ registration.student.student_id }}</td>
+
+                <td>
+                    {{ registration.student.get_department_display }}
+                </td>
+
+                <td>{{ registration.event.title }}</td>
+
+                <td>
+                    {{ registration.registered_at|date:"d M Y, h:i A" }}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="6" class="empty">
+                    No event registrations found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

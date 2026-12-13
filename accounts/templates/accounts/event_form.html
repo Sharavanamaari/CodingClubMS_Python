@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | Coding Club</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #080d19;
+            color: white;
+            min-height: 100vh;
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .form-panel {
+            background: #111c30;
+            border: 1px solid #26364e;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .form-panel h2 {
+            color: #38bdf8;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 9px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            background: #0b1526;
+            border: 1px solid #34445d;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #22d3ee;
+        }
+
+        input[type="datetime-local"] {
+            color-scheme: dark;
+        }
+
+        select option {
+            background: #111c30;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .help {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .error {
+            color: #fca5a5;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        button, .back {
+            padding: 13px 23px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .save {
+            background: #0891b2;
+            color: white;
+        }
+
+        .back {
+            background: #26364e;
+            color: white;
+        }
+
+        .save:hover {
+            background: #0e7490;
+        }
+
+        @media(max-width: 600px) {
+            .form-panel {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .actions button, .actions a {
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🎯 {{ page_title }}</h1>
+        <p class="subtitle">
+            Coding Club – Kuppam Degree College
+        </p>
+    </div>
+
+    <div class="form-panel">
+
+        <h2>Event Information</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <p class="help">{{ field.help_text }}</p>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="actions">
+
+                <button type="submit" class="save">
+                    Save Event
+                </button>
+
+                <a href="{% url 'admin_events' %}" class="back">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

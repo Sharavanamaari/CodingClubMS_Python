@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details | Coding Club</title>
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            margin: 0; padding: 30px 15px;
+            background: #080d19; color: white;
+        }
+
+        .card {
+            max-width: 650px; margin: auto;
+            background: #111c30; border: 1px solid #26364e;
+            border-radius: 18px; padding: 30px;
+        }
+
+        h1 { color: #38bdf8; }
+        .profile { text-align: center; margin: 25px 0; }
+
+        .profile img {
+            width: 120px; height: 120px;
+            border-radius: 50%; object-fit: cover;
+            border: 3px solid #22d3ee;
+        }
+
+        .avatar {
+            width: 120px; height: 120px; margin: auto;
+            border-radius: 50%; background: #164e63;
+            display: grid; place-items: center; font-size: 45px;
+        }
+
+        .profile h2 { margin-bottom: 5px; }
+        .profile p { color: #94a3b8; }
+
+        .detail {
+            background: #19273e; padding: 16px;
+            border-radius: 9px; margin: 12px 0;
+        }
+
+        .detail small { display: block; color: #94a3b8; margin-bottom: 6px; }
+        .detail strong { overflow-wrap: anywhere; }
+
+        .actions {
+            display: flex; gap: 12px; margin-top: 25px;
+        }
+
+        .actions a, .actions button {
+            flex: 1; padding: 13px; border: 0;
+            border-radius: 8px; text-align: center;
+            text-decoration: none; cursor: pointer;
+            font-weight: 600;
+        }
+
+        .back { background: #164e63; color: white; }
+        .delete { background: #dc2626; color: white; }
+
+        @media(max-width: 450px) {
+            .actions { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Student Profile</h1>
+
+    <div class="profile">
+
+        {% if student.profile_image %}
+            <img src="{{ student.profile_image.url }}" alt="Student">
+        {% else %}
+            <div class="avatar">👨‍💻</div>
+        {% endif %}
+
+        <h2>{{ student.user.first_name|default:student.user.username }}</h2>
+        <p>{{ student.student_id }}</p>
+
+    </div>
+
+    <div class="detail">
+        <small>Email Address</small>
+        <strong>{{ student.user.email }}</strong>
+    </div>
+
+    <div class="detail">
+        <small>Mobile Number</small>
+        <strong>{{ student.mobile }}</strong>
+    </div>
+
+    <div class="detail">
+        <small>Department</small>
+        <strong>{{ student.get_department_display }}</strong>
+    </div>
+
+    <div class="detail">
+        <small>Academic Year</small>
+        <strong>{{ student.get_year_display }}</strong>
+    </div>
+
+    <div class="detail">
+        <small>About Student</small>
+        <strong>{{ student.bio|default:"No bio added yet." }}</strong>
+    </div>
+
+    <div class="detail">
+        <small>Registration Date</small>
+        <strong>{{ student.created_at|date:"d M Y" }}</strong>
+    </div>
+
+    <div class="actions">
+
+        <a href="{% url 'student_list' %}" class="back">
+            ← Back to Students
+        </a>
+
+        <form method="POST"
+              action="{% url 'delete_student' student.pk %}"
+              onsubmit="return confirm('Are you sure you want to permanently delete this student and their account?');"
+              style="flex:1;">
+            {% csrf_token %}
+            <button type="submit" class="delete" style="width:100%;">
+                Delete Student
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
