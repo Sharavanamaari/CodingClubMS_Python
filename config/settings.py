@@ -89,7 +89,14 @@ DATABASES = {
     }
 }
 
+# Enable verified TLS for the cloud database when a CA path is configured.
+DB_SSL_CA = os.getenv('DB_SSL_CA')
 
+if DB_SSL_CA:
+    DATABASES['default']['OPTIONS']['ssl_mode'] = 'VERIFY_IDENTITY'
+    DATABASES['default']['OPTIONS']['ssl'] = {
+        'ca': DB_SSL_CA,
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
